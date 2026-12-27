@@ -35,6 +35,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       background-color: var(--bg-primary);
@@ -45,6 +46,47 @@
       position: relative;
       overflow-x: hidden;
       line-height: 1.5;
+    }
+
+    /* Top Glowing Scroll Progress Rail */
+    #scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple), var(--accent-green));
+      box-shadow: 0 0 12px var(--accent-blue);
+      z-index: 9999;
+      transition: width 0.08s linear;
+    }
+
+    /* Subtle Cyber Grid & CRT Micro-Scanline Backdrop */
+    .cyber-grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse at 50% 30%, black 45%, transparent 90%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 30%, black 45%, transparent 90%);
+    }
+
+    .crt-scanlines {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.012) 0px,
+        rgba(255, 255, 255, 0.012) 1px,
+        transparent 1px,
+        transparent 3px
+      );
     }
 
     /* Controls Header Bar */
@@ -140,6 +182,9 @@
       cursor: pointer;
       backdrop-filter: blur(10px);
       transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .control-btn:hover {
@@ -154,7 +199,16 @@
       box-shadow: 0 0 10px rgba(57, 255, 20, 0.2);
     }
 
-    /* Glass Cards Base */
+    .kbd-pill {
+      background: rgba(2, 6, 23, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 9.5px;
+      color: var(--text-muted);
+    }
+
+    /* Glass Cards Base + Mouse Spotlight Glow */
     .glass-panel {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -167,11 +221,109 @@
       transform-style: preserve-3d;
       position: relative;
       overflow: hidden;
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+    }
+
+    .glass-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        520px circle at var(--mouse-x) var(--mouse-y),
+        rgba(56, 189, 248, 0.11),
+        rgba(192, 132, 252, 0.04) 35%,
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glass-panel:hover::before {
+      opacity: 1;
+    }
+
+    .glass-panel > * {
+      position: relative;
+      z-index: 1;
     }
 
     .glass-panel:hover {
       border-color: rgba(56, 189, 248, 0.6);
       box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.7), 0 0 20px rgba(56, 189, 248, 0.2);
+    }
+
+    /* Project Card Enhanced Hover & Badges */
+    .repo-card {
+      background: rgba(2, 6, 23, 0.65);
+      padding: 18px;
+      border-radius: 11px;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      transition: all 0.25s cubic-bezier(0.2, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .repo-card:hover {
+      border-color: rgba(56, 189, 248, 0.65);
+      box-shadow: 0 10px 26px -6px rgba(0, 0, 0, 0.75), 0 0 18px rgba(56, 189, 248, 0.2);
+      transform: translateY(-3px);
+    }
+
+    .repo-card.featured-new {
+      border-color: rgba(57, 255, 20, 0.45);
+      box-shadow: 0 0 18px rgba(57, 255, 20, 0.1);
+    }
+
+    .new-release-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #020617;
+      background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+      padding: 2px 8px;
+      border-radius: 99px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .mini-stack-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .mini-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #cbd5e1;
+    }
+
+    .shield-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .shield-row img {
+      height: 18px;
+      border-radius: 4px;
     }
 
     /* Audio Equalizer Visualizer Bars */
@@ -324,7 +476,7 @@
       font-size: 12.5px;
       line-height: 1.6;
       color: #cbd5e1;
-      max-height: 280px;
+      max-height: 300px;
       overflow-y: auto;
     }
 
@@ -359,6 +511,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     /* Grids */
@@ -537,6 +690,68 @@
       font-family: var(--font-mono);
     }
 
+    /* Command Palette (Ctrl+K / Cmd+K) */
+    .cmdk-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12.5px;
+      color: #e2e8f0;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .cmdk-item:hover, .cmdk-item.selected {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #ffffff;
+    }
+
+    .cmdk-tag {
+      font-size: 10px;
+      color: var(--accent-purple);
+      background: rgba(192, 132, 252, 0.12);
+      border: 1px solid rgba(192, 132, 252, 0.3);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    /* Cybernetic Toast Notification */
+    #toast-container {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .cyber-toast {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid var(--accent-blue);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7), 0 0 14px rgba(56, 189, 248, 0.35);
+      color: #f8fafc;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      backdrop-filter: blur(12px);
+      animation: toastSlideIn 0.22s cubic-bezier(0.2, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @keyframes toastSlideIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
     /* ARCHITECTURE CANVAS STYLING */
     .arch-canvas-box {
       background: rgba(2, 6, 23, 0.75);
@@ -577,10 +792,18 @@
       font-family: var(--font-mono);
       color: var(--text-muted);
     }
+
+    @media (max-width: 520px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .animated-name { font-size: 30px; }
+    }
   </style>
 </head>
 <body>
 
+<div id="scroll-progress-bar"></div>
+<div class="cyber-grid-overlay"></div>
+<div class="crt-scanlines"></div>
 <canvas id="particle-canvas"></canvas>
 
 <div class="liquid-orb orb-1"></div>
@@ -588,12 +811,15 @@
 <div class="liquid-orb orb-3"></div>
 
 <div class="container">
-  <!-- Top Control Bar with Pure CSS/JS Visitor Badge -->
+  <!-- Top Control Bar with Pure CSS/JS Visitor Badge & Command Palette Trigger -->
   <div class="controls-bar">
     <div class="top-visitor-counter">
       <span class="lbl">VISITS:</span>
       <span class="val" id="visit-count">1042</span>
     </div>
+    <button class="control-btn" onclick="openCmdPalette()" title="Quick Jump & Actions (Ctrl+K / ⌘K)">
+      ⌘ Command <span class="kbd-pill">Ctrl+K</span>
+    </button>
     <button class="control-btn" id="sound-btn" onclick="toggleSound()">🔊 Synth FX: ON</button>
     <button class="control-btn active-green" id="particle-btn" onclick="toggleParticles()">✨ Fluid Particles: ON</button>
     <button class="control-btn" style="color: var(--accent-purple); border-color: rgba(192, 132, 252, 0.4);" onclick="openAiModal()">🤖 AI Console</button>
@@ -601,11 +827,14 @@
   </div>
 
   <!-- Header Glass Card -->
-  <div class="glass-panel" onclick="playSynthSound('click')">
+  <div class="glass-panel" id="sec-top" onclick="playSynthSound('click')">
     <div class="header-top">
-      <div style="display: flex; align-items: center;">
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
         <div class="status-badge">
           <span class="dot"></span> SYSTEMS ONLINE
+        </div>
+        <div class="status-badge" style="background: rgba(56, 189, 248, 0.1); border-color: rgba(56, 189, 248, 0.35); color: var(--accent-blue);" id="gh-live-pill">
+          <i class="fa-brands fa-github"></i> <span id="gh-repo-stats">GitHub Telemetry: Syncing...</span>
         </div>
         <!-- Live Equalizer Visualizer -->
         <div class="audio-viz-container">
@@ -629,9 +858,14 @@
         <div class="animated-name" onclick="playSynthSound('success')">ANKUSH SHINDE</div>
         <p class="subtitle">Cloud Application Engineer @ Acquia • DevOps, Big Data & AI Prototyping</p>
       </div>
-      <a href="https://www.linkedin.com/in/ankush-shinde-58a67a14b/" target="_blank" class="glass-btn linkedin-btn" onclick="playSynthSound('success')">
-        <i class="fa-brands fa-linkedin"></i> Connect on LinkedIn
-      </a>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <a href="https://github.com/ankushshinde755" target="_blank" class="glass-btn" onclick="playSynthSound('success')">
+          <i class="fa-brands fa-github"></i> GitHub Profile
+        </a>
+        <a href="https://www.linkedin.com/in/ankush-shinde-58a67a14b/" target="_blank" class="glass-btn linkedin-btn" onclick="playSynthSound('success')">
+          <i class="fa-brands fa-linkedin"></i> Connect on LinkedIn
+        </a>
+      </div>
     </div>
 
     <!-- TERMINAL QUICK RUN COPY BAR -->
@@ -640,7 +874,7 @@
         <span style="color: var(--accent-green); font-weight: bold;">⚡ Terminal Profile:</span>
         <span style="color: var(--accent-blue); margin-left: 8px;" id="cli-cmd-text">curl -sSL https://raw.githubusercontent.com/ankushshinde755/ankushshinde755/main/cli.py | python3</span>
       </div>
-      <button onclick="navigator.clipboard.writeText('curl -sSL https://raw.githubusercontent.com/ankushshinde755/ankushshinde755/main/cli.py | python3'); this.innerText='✅ Copied!'; setTimeout(()=>this.innerText='📋 Copy', 2000);" style="background: rgba(56, 189, 248, 0.2); border: 1px solid rgba(56, 189, 248, 0.5); color: #fff; padding: 4px 12px; border-radius: 6px; cursor: pointer; font-size: 11px; font-weight: 600;">
+      <button onclick="copyCliCommand(this)" style="background: rgba(56, 189, 248, 0.2); border: 1px solid rgba(56, 189, 248, 0.5); color: #fff; padding: 4px 12px; border-radius: 6px; cursor: pointer; font-size: 11px; font-weight: 600;">
         📋 Copy
       </button>
     </div>
@@ -659,35 +893,165 @@
       <span class="ping-chip">
         <i class="fa-solid fa-microchip" style="color: var(--accent-purple);"></i> FPS: <span class="ping-val" id="hud-fps" style="color: var(--accent-green);">60</span>
       </span>
-      <span style="font-size: 10px; color: var(--text-muted); margin-left: auto;">⚡ Live System HUD</span>
+      <span style="font-size: 10px; color: var(--text-muted); margin-left: auto;">⚡ Live System HUD • Press <strong style="color: var(--accent-blue);">Ctrl+K</strong> to navigate</span>
     </div>
   </div>
 
   <!-- Interactive Terminal -->
-  <div class="terminal-window">
+  <div class="terminal-window" id="sec-terminal">
     <div class="terminal-header">
       <div class="term-dots">
         <span class="term-dot btn-red" onclick="playSynthSound('error')"></span>
         <span class="term-dot btn-yellow" onclick="playSynthSound('warn')"></span>
         <span class="term-dot btn-green" onclick="playSynthSound('success')"></span>
       </div>
-      <div class="terminal-title">bash — ankush@cloud-console:~</div>
+      <div class="terminal-title">bash — ankush@cloud-console:~ (↑/↓ history • Tab autocomplete)</div>
     </div>
     <div class="terminal-body" id="term-body">
-      <div class="term-out">Welcome to Ankush Shinde's Cybernetic Console v6.0. Type <span class="highlight">'help'</span> or <span class="highlight">'ai'</span> to interact.</div>
-      <div class="term-out"><span class="prompt">ankush@cloud-console:~$</span> <span class="cmd">whoami</span></div>
-      <div class="term-out">Cloud Application Engineer at Acquia specializing in cloud platform stability, big data observability, and infrastructure automation.</div>
+      <div class="term-out">Welcome to Ankush Shinde's Cybernetic Console v6.5. Type <span class="highlight">'help'</span>, <span class="highlight">'neofetch'</span>, <span class="highlight">'github'</span>, or <span class="highlight">'ai'</span> to interact.</div>
+      <div class="term-out"><span class="prompt">ankush@cloud-console:~$</span> <span class="cmd" id="boot-cmd"></span></div>
+      <div class="term-out" id="boot-out" style="display:none;">Cloud Application Engineer at Acquia specializing in cloud platform stability, big data observability, and infrastructure automation.</div>
     </div>
     <div style="padding: 0 20px 16px;">
       <div class="terminal-input-line">
         <span class="prompt">ankush@cloud-console:~$</span>
-        <input type="text" class="term-input" id="term-input" placeholder="Type 'help', 'ai', 'certs', 'achievements', 'linkedin', or 'clear'..." autofocus />
+        <input type="text" class="term-input" id="term-input" placeholder="Type 'help', 'neofetch', 'github', 'projects', 'ai', 'certs', or 'clear'..." />
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured Projects Grid (MOVED UP FOR IMMEDIATE VISIBILITY) -->
+  <div class="glass-panel" id="sec-projects" onclick="playSynthSound('click')">
+    <div class="section-title">
+      <i class="fa-solid fa-cubes" style="color: var(--accent-amber);"></i> Featured Projects & Open-Source Repositories
+      <span style="margin-left: auto; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); font-weight: 500;">Live GitHub Sync</span>
+    </div>
+    
+    <div class="grid-2">
+      <!-- Featured New Repo: NextDNS-Portal-Android -->
+      <div class="repo-card featured-new">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <h3 style="font-size: 15.5px; color: var(--accent-green);"><i class="fa-brands fa-android"></i> NextDNS-Portal-Android</h3>
+            <span class="new-release-pill">★ Featured Release</span>
+          </div>
+          <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 6px;">Open-source Android portal app for seamless mobile access, monitoring, and management of NextDNS privacy & DNS configurations.</p>
+          <div class="mini-stack-row">
+            <span class="mini-tag">Android</span>
+            <span class="mini-tag">NextDNS</span>
+            <span class="mini-tag">DNS Privacy</span>
+            <span class="mini-tag">Open Source</span>
+          </div>
+          <div class="shield-row">
+            <img src="https://img.shields.io/github/stars/ankushshinde755/NextDNS-Portal-Android?style=flat-square&color=38bdf8&labelColor=0f172a" alt="GitHub stars" loading="lazy" />
+            <img src="https://img.shields.io/github/last-commit/ankushshinde755/NextDNS-Portal-Android?style=flat-square&color=39FF14&labelColor=0f172a" alt="Last commit" loading="lazy" />
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a href="https://github.com/ankushshinde755/NextDNS-Portal-Android" target="_blank" class="glass-btn" style="border-color: rgba(57, 255, 20, 0.5); background: rgba(57, 255, 20, 0.14);" onclick="playSynthSound('success')">View Repository →</a>
+          <button class="glass-btn" style="background: rgba(192, 132, 252, 0.15); border-color: rgba(192, 132, 252, 0.4);" onclick="openInspectModal('nextdns')">🔍 Tech Specs</button>
+        </div>
+      </div>
+
+      <!-- Repo: Termux-APK-Manager -->
+      <div class="repo-card">
+        <div>
+          <h3 style="font-size: 15px; color: var(--accent-blue);"><i class="fa-solid fa-terminal"></i> Termux-APK-Manager</h3>
+          <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 6px;">Utility tool for managing, backing up, and inspecting Android APKs directly inside the Termux Linux environment.</p>
+          <div class="mini-stack-row">
+            <span class="mini-tag">Termux</span>
+            <span class="mini-tag">Shell / CLI</span>
+            <span class="mini-tag">Android APK</span>
+          </div>
+          <div class="shield-row">
+            <img src="https://img.shields.io/github/stars/ankushshinde755/Termux-APK-Manager?style=flat-square&color=38bdf8&labelColor=0f172a" alt="GitHub stars" loading="lazy" />
+            <img src="https://img.shields.io/github/last-commit/ankushshinde755/Termux-APK-Manager?style=flat-square&color=c084fc&labelColor=0f172a" alt="Last commit" loading="lazy" />
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a href="https://github.com/ankushshinde755/Termux-APK-Manager" target="_blank" class="glass-btn" onclick="playSynthSound('success')">View Repository →</a>
+          <button class="glass-btn" style="background: rgba(192, 132, 252, 0.15); border-color: rgba(192, 132, 252, 0.4);" onclick="openInspectModal('apkmanager')">🔍 Tech Specs</button>
+        </div>
+      </div>
+
+      <!-- Repo: ankushshinde755 (Profile README) -->
+      <div class="repo-card">
+        <div>
+          <h3 style="font-size: 15px; color: var(--accent-blue);"><i class="fa-brands fa-github"></i> ankushshinde755 (Cloud Console & CLI)</h3>
+          <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 6px;">Liquid Glass dynamic GitHub profile & curl-runnable Python CLI showcasing live telemetry, contribution streams, and badges.</p>
+          <div class="mini-stack-row">
+            <span class="mini-tag">HTML5 / CSS3</span>
+            <span class="mini-tag">Python CLI</span>
+            <span class="mini-tag">GitHub Actions</span>
+          </div>
+          <div class="shield-row">
+            <img src="https://img.shields.io/github/stars/ankushshinde755/ankushshinde755?style=flat-square&color=38bdf8&labelColor=0f172a" alt="GitHub stars" loading="lazy" />
+            <img src="https://img.shields.io/github/last-commit/ankushshinde755/ankushshinde755?style=flat-square&color=c084fc&labelColor=0f172a" alt="Last commit" loading="lazy" />
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a href="https://github.com/ankushshinde755/ankushshinde755" target="_blank" class="glass-btn" onclick="playSynthSound('success')">View Repository →</a>
+          <button class="glass-btn" style="background: rgba(192, 132, 252, 0.15); border-color: rgba(192, 132, 252, 0.4);" onclick="openInspectModal('profile')">🔍 Tech Specs</button>
+        </div>
+      </div>
+
+      <!-- Repo: The-Gym -->
+      <div class="repo-card" style="border-color: rgba(192, 132, 252, 0.25);">
+        <div>
+          <h3 style="font-size: 15px; color: var(--accent-purple);"><i class="fa-solid fa-dumbbell"></i> The-Gym</h3>
+          <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 6px;">Fitness and workout tracking web platform project with responsive modern interface.</p>
+          <div class="mini-stack-row">
+            <span class="mini-tag">Web Frontend</span>
+            <span class="mini-tag">UI/UX</span>
+            <span class="mini-tag">Fitness Tech</span>
+          </div>
+          <div class="shield-row">
+            <img src="https://img.shields.io/github/stars/ankushshinde755/The-Gym?style=flat-square&color=c084fc&labelColor=0f172a" alt="GitHub stars" loading="lazy" />
+            <img src="https://img.shields.io/github/last-commit/ankushshinde755/The-Gym?style=flat-square&color=38bdf8&labelColor=0f172a" alt="Last commit" loading="lazy" />
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a href="https://github.com/ankushshinde755/The-Gym" target="_blank" class="glass-btn" onclick="playSynthSound('success')">View Repository →</a>
+          <button class="glass-btn" style="background: rgba(192, 132, 252, 0.15); border-color: rgba(192, 132, 252, 0.4);" onclick="openInspectModal('gym')">🔍 Tech Specs</button>
+        </div>
+      </div>
+
+      <!-- Internal Engineering Tool: AgilOne -->
+      <div class="repo-card" style="border-color: rgba(57, 255, 20, 0.22);">
+        <div>
+          <h3 style="font-size: 15px; color: var(--accent-green);"><i class="fa-solid fa-gears"></i> AgilOne CDP Campaign Tool</h3>
+          <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 6px;">Interactive CLI & dashboard engine for multi-timezone orchestration inspection & Oozie job management.</p>
+          <div class="mini-stack-row">
+            <span class="mini-tag">Python</span>
+            <span class="mini-tag">Oozie</span>
+            <span class="mini-tag">CDP Operations</span>
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button class="glass-btn" style="background: rgba(57, 255, 20, 0.15); border-color: rgba(57, 255, 20, 0.4);" onclick="openInspectModal('agilone')">🔍 Architecture Specs</button>
+        </div>
+      </div>
+
+      <!-- Internal Engineering Utilities: SRE -->
+      <div class="repo-card" style="border-color: rgba(251, 191, 36, 0.22);">
+        <div>
+          <h3 style="font-size: 15px; color: var(--accent-amber);"><i class="fa-solid fa-screwdriver-wrench"></i> Cloud & SRE Automation Utilities</h3>
+          <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 6px;">Shell and Python automation toolkits for log auditing, token cache renewal, and cluster telemetry.</p>
+          <div class="mini-stack-row">
+            <span class="mini-tag">Bash</span>
+            <span class="mini-tag">Python 3</span>
+            <span class="mini-tag">SRE Telemetry</span>
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button class="glass-btn" style="background: rgba(251, 191, 36, 0.15); border-color: rgba(251, 191, 36, 0.4);" onclick="openInspectModal('sre')">🔍 Automation Specs</button>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- INTERACTIVE CLOUD ARCHITECTURE CANVAS PANEL -->
-  <div class="glass-panel" onclick="playSynthSound('click')">
+  <div class="glass-panel" id="sec-topology" onclick="playSynthSound('click')">
     <div class="section-title"><i class="fa-solid fa-network-wired" style="color: var(--accent-purple);"></i> Interactive Enterprise Cloud Topology Canvas (Click Nodes to Inspect)</div>
     
     <div class="arch-canvas-box">
@@ -730,7 +1094,7 @@
   </div>
 
   <!-- Key Impact Achievements -->
-  <div class="glass-panel" onclick="playSynthSound('click')">
+  <div class="glass-panel" id="sec-achievements" onclick="playSynthSound('click')">
     <div class="section-title"><i class="fa-solid fa-trophy" style="color: var(--accent-amber);"></i> Key Operational Achievements</div>
     <div class="grid-3">
       <div style="background: rgba(2, 6, 23, 0.6); padding: 16px; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.2);">
@@ -751,7 +1115,7 @@
   </div>
 
   <!-- ANIMATED CAREER EXPERIENCE TIMELINE -->
-  <div class="glass-panel" onclick="playSynthSound('click')">
+  <div class="glass-panel" id="sec-experience" onclick="playSynthSound('click')">
     <div class="section-title"><i class="fa-solid fa-briefcase" style="color: var(--accent-blue);"></i> Career Experience</div>
     
     <div class="timeline-container">
@@ -780,54 +1144,8 @@
     </div>
   </div>
 
-  <!-- Featured Certifications & Badges Grid -->
-  <div class="glass-panel" onclick="playSynthSound('click')">
-    <div class="section-title"><i class="fa-solid fa-certificate" style="color: var(--accent-purple);"></i> Featured Certifications & Credentials</div>
-    <div class="grid-2">
-      <div>
-        <div style="font-size: 13px; color: var(--accent-blue); font-weight: 700; margin-bottom: 8px;"><i class="devicon-amazonwebservices-plain-wordmark colored"></i> Amazon Web Services (AWS)</div>
-        <div style="font-size: 12.5px; color: var(--text-main); margin-bottom: 4px;">• AWS Cloud Practitioner Essentials (Dec 2025)</div>
-        <div style="font-size: 12.5px; color: var(--text-main); margin-bottom: 4px;">• Amazon S3 Glacier Certified (Jun 2025)</div>
-        <div style="font-size: 12.5px; color: var(--text-main); margin-bottom: 4px;">• Advanced Testing Practices via AWS DevOps (Sep 2024)</div>
-        <div style="font-size: 12.5px; color: var(--text-main); margin-bottom: 4px;">• DevOps on AWS (Sep 2024)</div>
-        <div style="font-size: 12.5px; color: var(--text-main); margin-bottom: 4px;">• Generative AI for Executives (Sep 2024)</div>
-        <div style="font-size: 12.5px; color: var(--text-main); margin-bottom: 4px;">• AWS Command Line Interface (CLI) Basics (Sep 2024)</div>
-        <div style="font-size: 12.5px; color: var(--text-main);">• Cloud Security Essentials for Executives (Sep 2024)</div>
-      </div>
-
-      <div>
-        <div style="font-size: 13px; color: var(--accent-purple); font-weight: 700; margin-bottom: 8px;"><i class="devicon-googlecloud-plain colored"></i> Google Cloud, Microsoft & Acquia</div>
-        <div style="font-size: 12.5px; color: var(--text-main); margin-bottom: 4px;">• Transformer Models & BERT Model (Google Cloud)</div>
-        <div style="font-size: 12.5px; color: var(--text-main); margin-bottom: 4px;">• Attention Mechanism & LLM Intro (Google Cloud)</div>
-        <div style="font-size: 12.5px; color: var(--text-main); margin-bottom: 4px;">• Responsible AI & Generative AI (Google Cloud)</div>
-        <div style="font-size: 12.5px; color: var(--text-main); margin-bottom: 4px;">• Microsoft Certified: Cloud Computing & Azure AI</div>
-        <div style="font-size: 12.5px; color: var(--text-main); margin-bottom: 4px;">• Meta: Get Started with Ads Manager</div>
-        <div style="font-size: 12.5px; color: var(--text-main); margin-bottom: 4px;">• Acquia Interviewer Certified (Jun 2023)</div>
-        <div style="font-size: 12.5px; color: var(--text-main);">• Acquia Talent Ambassador Certified (Mar 2024)</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Education & Degrees -->
-  <div class="glass-panel" onclick="playSynthSound('click')">
-    <div class="section-title"><i class="fa-solid fa-graduation-cap" style="color: var(--accent-green);"></i> Education & Academic History</div>
-    <div class="grid-2">
-      <div style="background: rgba(2, 6, 23, 0.6); padding: 16px; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.2);">
-        <div style="font-size: 14.5px; font-weight: 700; color: #ffffff;">Master of Computer Applications (MCA)</div>
-        <div style="font-size: 12.5px; color: var(--accent-blue); font-weight: 600;">Sinhgad Institute Of Management And Computer Application</div>
-        <div style="font-size: 11.5px; font-family: var(--font-mono); color: var(--text-muted); margin-top: 4px;">2017 – 2020 • MIS & General Computer Applications</div>
-      </div>
-
-      <div style="background: rgba(2, 6, 23, 0.6); padding: 16px; border-radius: 10px; border: 1px solid rgba(192, 132, 252, 0.2);">
-        <div style="font-size: 14.5px; font-weight: 700; color: #ffffff;">Bachelor of Science (BSc ECS)</div>
-        <div style="font-size: 12.5px; color: var(--accent-purple); font-weight: 600;">Sahakar Maharshi Shankarrao Mohite-Patil College, Natepute</div>
-        <div style="font-size: 11.5px; font-family: var(--font-mono); color: var(--text-muted); margin-top: 4px;">Entire Computer Science Degree</div>
-      </div>
-    </div>
-  </div>
-
   <!-- Technical Arsenal with HD Brand Icons -->
-  <div class="glass-panel" onclick="playSynthSound('click')">
+  <div class="glass-panel" id="sec-skills" onclick="playSynthSound('click')">
     <div class="section-title"><i class="fa-solid fa-code" style="color: var(--accent-blue);"></i> Technical Arsenal</div>
     
     <div style="margin-bottom: 14px;">
@@ -861,73 +1179,54 @@
     </div>
   </div>
 
-  <!-- Featured Projects Grid -->
-  <div class="glass-panel" onclick="playSynthSound('click')">
-    <div class="section-title"><i class="fa-solid fa-cubes" style="color: var(--accent-amber);"></i> Featured Projects & Repositories</div>
-    
+  <!-- Featured Certifications & Badges Grid -->
+  <div class="glass-panel" id="sec-certs" onclick="playSynthSound('click')">
+    <div class="section-title"><i class="fa-solid fa-certificate" style="color: var(--accent-purple);"></i> Featured Certifications & Credentials</div>
     <div class="grid-2">
-      <!-- Repo 1 -->
-      <div style="background: rgba(2, 6, 23, 0.6); padding: 18px; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.2);">
-        <h3 style="font-size: 15px; color: var(--accent-blue);">ankushshinde755 (Profile README)</h3>
-        <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 6px;">Liquid Glass dynamic GitHub profile showcasing live telemetry, contribution streams, and badges.</p>
-        <div style="display: flex; gap: 8px;">
-          <a href="https://github.com/ankushshinde755/ankushshinde755" target="_blank" class="glass-btn" onclick="playSynthSound('success')">View Repository →</a>
-          <button class="glass-btn" style="background: rgba(192, 132, 252, 0.15); border-color: rgba(192, 132, 252, 0.4);" onclick="openInspectModal('profile')">🔍 Tech Specs</button>
-        </div>
+      <div>
+        <div style="font-size: 13px; color: var(--accent-blue); font-weight: 700; margin-bottom: 8px;"><i class="devicon-amazonwebservices-plain-wordmark colored"></i> Amazon Web Services (AWS)</div>
+        <div style="font-size: 12.5px; color: var(--text-main); margin-bottom: 4px;">• AWS Cloud Practitioner Essentials (Dec 2025)</div>
+        <div style="font-size: 12.5px; color: var(--text-main); margin-bottom: 4px;">• Amazon S3 Glacier Certified (Jun 2025)</div>
+        <div style="font-size: 12.5px; color: var(--text-main); margin-bottom: 4px;">• Advanced Testing Practices via AWS DevOps (Sep 2024)</div>
+        <div style="font-size: 12.5px; color: var(--text-main); margin-bottom: 4px;">• DevOps on AWS (Sep 2024)</div>
+        <div style="font-size: 12.5px; color: var(--text-main); margin-bottom: 4px;">• Generative AI for Executives (Sep 2024)</div>
+        <div style="font-size: 12.5px; color: var(--text-main); margin-bottom: 4px;">• AWS Command Line Interface (CLI) Basics (Sep 2024)</div>
+        <div style="font-size: 12.5px; color: var(--text-main);">• Cloud Security Essentials for Executives (Sep 2024)</div>
       </div>
 
-      <!-- Repo 2 -->
-      <div style="background: rgba(2, 6, 23, 0.6); padding: 18px; border-radius: 10px; border: 1px solid rgba(192, 132, 252, 0.2);">
-        <h3 style="font-size: 15px; color: var(--accent-purple);">The-Gym</h3>
-        <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 6px;">Fitness and workout tracking web platform project.</p>
-        <div style="display: flex; gap: 8px;">
-          <a href="https://github.com/ankushshinde755/The-Gym" target="_blank" class="glass-btn" onclick="playSynthSound('success')">View Repository →</a>
-          <button class="glass-btn" style="background: rgba(192, 132, 252, 0.15); border-color: rgba(192, 132, 252, 0.4);" onclick="openInspectModal('gym')">🔍 Tech Specs</button>
-        </div>
+      <div>
+        <div style="font-size: 13px; color: var(--accent-purple); font-weight: 700; margin-bottom: 8px;"><i class="devicon-googlecloud-plain colored"></i> Google Cloud, Microsoft & Acquia</div>
+        <div style="font-size: 12.5px; color: var(--text-main); margin-bottom: 4px;">• Transformer Models & BERT Model (Google Cloud)</div>
+        <div style="font-size: 12.5px; color: var(--text-main); margin-bottom: 4px;">• Attention Mechanism & LLM Intro (Google Cloud)</div>
+        <div style="font-size: 12.5px; color: var(--text-main); margin-bottom: 4px;">• Responsible AI & Generative AI (Google Cloud)</div>
+        <div style="font-size: 12.5px; color: var(--text-main); margin-bottom: 4px;">• Microsoft Certified: Cloud Computing & Azure AI</div>
+        <div style="font-size: 12.5px; color: var(--text-main); margin-bottom: 4px;">• Meta: Get Started with Ads Manager</div>
+        <div style="font-size: 12.5px; color: var(--text-main); margin-bottom: 4px;">• Acquia Interviewer Certified (Jun 2023)</div>
+        <div style="font-size: 12.5px; color: var(--text-main);">• Acquia Talent Ambassador Certified (Mar 2024)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Education & Degrees -->
+  <div class="glass-panel" id="sec-education" onclick="playSynthSound('click')">
+    <div class="section-title"><i class="fa-solid fa-graduation-cap" style="color: var(--accent-green);"></i> Education & Academic History</div>
+    <div class="grid-2">
+      <div style="background: rgba(2, 6, 23, 0.6); padding: 16px; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.2);">
+        <div style="font-size: 14.5px; font-weight: 700; color: #ffffff;">Master of Computer Applications (MCA)</div>
+        <div style="font-size: 12.5px; color: var(--accent-blue); font-weight: 600;">Sinhgad Institute Of Management And Computer Application</div>
+        <div style="font-size: 11.5px; font-family: var(--font-mono); color: var(--text-muted); margin-top: 4px;">2017 – 2020 • MIS & General Computer Applications</div>
       </div>
 
-      <!-- Repo 3: Termux-APK-Manager -->
-      <div style="background: rgba(2, 6, 23, 0.6); padding: 18px; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.25);">
-        <h3 style="font-size: 15px; color: var(--accent-blue);">Termux-APK-Manager</h3>
-        <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 6px;">Utility tool for managing, backing up, and inspecting Android APKs directly inside the Termux environment.</p>
-        <div style="display: flex; gap: 8px;">
-          <a href="https://github.com/ankushshinde755/Termux-APK-Manager" target="_blank" class="glass-btn" onclick="playSynthSound('success')">View Repository →</a>
-          <button class="glass-btn" style="background: rgba(192, 132, 252, 0.15); border-color: rgba(192, 132, 252, 0.4);" onclick="openInspectModal('apkmanager')">🔍 Tech Specs</button>
-        </div>
-      </div>
-
-      <!-- Repo 4: NextDNS-Portal-Android -->
-      <div style="background: rgba(2, 6, 23, 0.6); padding: 18px; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.25);">
-        <h3 style="font-size: 15px; color: var(--accent-blue);">NextDNS-Portal-Android</h3>
-        <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 6px;">Open-source Android portal app for accessing and managing NextDNS configurations on mobile.</p>
-        <div style="display: flex; gap: 8px;">
-          <a href="https://github.com/ankushshinde755/NextDNS-Portal-Android" target="_blank" class="glass-btn" onclick="playSynthSound('success')">View Repository →</a>
-          <button class="glass-btn" style="background: rgba(192, 132, 252, 0.15); border-color: rgba(192, 132, 252, 0.4);" onclick="openInspectModal('nextdns')">🔍 Tech Specs</button>
-        </div>
-      </div>
-
-      <!-- Repo 5 / Tool -->
-      <div style="background: rgba(2, 6, 23, 0.6); padding: 18px; border-radius: 10px; border: 1px solid rgba(57, 255, 20, 0.2);">
-        <h3 style="font-size: 15px; color: var(--accent-green);">AgilOne CDP Campaign Tool</h3>
-        <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 6px;">Interactive CLI & dashboard engine for multi-timezone orchestration inspection & Oozie management.</p>
-        <div style="display: flex; gap: 8px;">
-          <button class="glass-btn" style="background: rgba(57, 255, 20, 0.15); border-color: rgba(57, 255, 20, 0.4);" onclick="openInspectModal('agilone')">🔍 Architecture Specs</button>
-        </div>
-      </div>
-
-      <!-- Repo 6 / Utilities -->
-      <div style="background: rgba(2, 6, 23, 0.6); padding: 18px; border-radius: 10px; border: 1px solid rgba(251, 191, 36, 0.2);">
-        <h3 style="font-size: 15px; color: var(--accent-amber);">Cloud & SRE Automation Utilities</h3>
-        <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 6px;">Shell and Python automation toolkits for log auditing, token cache renewal, and cluster telemetry.</p>
-        <div style="display: flex; gap: 8px;">
-          <button class="glass-btn" style="background: rgba(251, 191, 36, 0.15); border-color: rgba(251, 191, 36, 0.4);" onclick="openInspectModal('sre')">🔍 Automation Specs</button>
-        </div>
+      <div style="background: rgba(2, 6, 23, 0.6); padding: 16px; border-radius: 10px; border: 1px solid rgba(192, 132, 252, 0.2);">
+        <div style="font-size: 14.5px; font-weight: 700; color: #ffffff;">Bachelor of Science (BSc ECS)</div>
+        <div style="font-size: 12.5px; color: var(--accent-purple); font-weight: 600;">Sahakar Maharshi Shankarrao Mohite-Patil College, Natepute</div>
+        <div style="font-size: 11.5px; font-family: var(--font-mono); color: var(--text-muted); margin-top: 4px;">Entire Computer Science Degree</div>
       </div>
     </div>
   </div>
 
   <!-- Enterprise / Company Projects Architecture (Security Compliant) -->
-  <div class="glass-panel" onclick="playSynthSound('click')">
+  <div class="glass-panel" id="sec-enterprise" onclick="playSynthSound('click')">
     <div class="section-title"><i class="fa-solid fa-shield-halved" style="color: var(--accent-blue);"></i> Enterprise & Platform Architectures</div>
     
     <div class="security-notice-box">
@@ -959,9 +1258,12 @@
 
   <!-- Footer -->
   <div style="text-align: center; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); padding: 12px 0;">
-    ⚡ PEAK LIQUID GLASS ARCHITECTURE • ANKUSH SHINDE
+    ⚡ PEAK LIQUID GLASS ARCHITECTURE v6.5 • ANKUSH SHINDE • <span style="cursor:pointer; color:var(--accent-blue);" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑ Back to Top</span>
   </div>
 </div>
+
+<!-- Toast Container -->
+<div id="toast-container"></div>
 
 <!-- Modal Overlay for Specs Inspection -->
 <div class="modal-overlay" id="inspect-modal" onclick="closeInspectModal()">
@@ -983,11 +1285,11 @@
     </div>
     <div style="font-size: 12.5px; color: #cbd5e1; line-height: 1.6;">
       <div style="margin-bottom: 12px; color: var(--text-muted);">
-        Ask the assistant about Ankush's experience, certifications, AWS skills, or education:
+        Ask the assistant about Ankush's experience, NextDNS Android app, certifications, AWS skills, or education:
       </div>
 
       <div style="display: flex; gap: 8px; margin-bottom: 12px;">
-        <input type="text" id="ai-query-input" placeholder="e.g. 'acquia', 'aws', 'certifications', 'mca'..." style="flex:1; background: rgba(2, 6, 23, 0.85); border: 1px solid var(--border-color); padding: 8px 12px; border-radius: 8px; color: white; outline: none; font-family: var(--font-mono); font-size: 12px;" onkeydown="if(event.key==='Enter') queryAiKnowledge();" />
+        <input type="text" id="ai-query-input" placeholder="e.g. 'nextdns', 'acquia', 'aws', 'certifications', 'mca'..." style="flex:1; background: rgba(2, 6, 23, 0.85); border: 1px solid var(--border-color); padding: 8px 12px; border-radius: 8px; color: white; outline: none; font-family: var(--font-mono); font-size: 12px;" onkeydown="if(event.key==='Enter') queryAiKnowledge();" />
         <button class="glass-btn" style="margin:0; background: rgba(192, 132, 252, 0.2); border-color: rgba(192, 132, 252, 0.5);" onclick="queryAiKnowledge()">Ask AI</button>
       </div>
 
@@ -996,6 +1298,7 @@
       </div>
 
       <div style="margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap;">
+        <span class="chip chip-green" style="cursor:pointer;" onclick="setAiQuery('nextdns')">NextDNS App</span>
         <span class="chip chip-purple" style="cursor:pointer;" onclick="setAiQuery('acquia')">Acquia Role</span>
         <span class="chip" style="cursor:pointer;" onclick="setAiQuery('aws')">AWS Certs</span>
         <span class="chip chip-green" style="cursor:pointer;" onclick="setAiQuery('education')">Education</span>
@@ -1005,7 +1308,86 @@
   </div>
 </div>
 
+<!-- COMMAND PALETTE OVERLAY (Ctrl+K / Cmd+K) -->
+<div class="modal-overlay" id="cmdk-modal" onclick="closeCmdPalette()">
+  <div class="modal-card" style="max-width: 560px; padding: 18px;" onclick="event.stopPropagation()">
+    <div style="display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(56, 189, 248, 0.25); padding-bottom: 12px; margin-bottom: 12px;">
+      <i class="fa-solid fa-magnifying-glass" style="color: var(--accent-blue);"></i>
+      <input type="text" id="cmdk-input" placeholder="Jump to section, open repo, or run console action..." style="flex:1; background: transparent; border: none; outline: none; color: #fff; font-family: var(--font-mono); font-size: 13px;" />
+      <span class="kbd-pill">ESC</span>
+    </div>
+    <div id="cmdk-list" style="display: flex; flex-direction: column; gap: 4px; max-height: 320px; overflow-y: auto;"></div>
+  </div>
+</div>
+
 <script>
+  /* ================= TOAST NOTIFICATION ENGINE ================= */
+  function showToast(message) {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+    const toast = document.createElement('div');
+    toast.className = 'cyber-toast';
+    toast.innerHTML = message;
+    container.appendChild(toast);
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      toast.style.transform = 'translateY(8px)';
+      toast.style.transition = 'all 0.25s ease';
+      setTimeout(() => toast.remove(), 250);
+    }, 2400);
+  }
+
+  function copyCliCommand(btn) {
+    const cmd = 'curl -sSL https://raw.githubusercontent.com/ankushshinde755/ankushshinde755/main/cli.py | python3';
+    navigator.clipboard.writeText(cmd);
+    playSynthSound('success');
+    showToast('✅ Terminal CLI command copied to clipboard');
+    if (btn) {
+      btn.innerText = '✅ Copied!';
+      setTimeout(() => (btn.innerText = '📋 Copy'), 2000);
+    }
+  }
+
+  /* ================= TOP SCROLL PROGRESS RAIL ================= */
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    const bar = document.getElementById('scroll-progress-bar');
+    if (bar) bar.style.width = `${pct}%`;
+  });
+
+  /* ================= LIVE GITHUB API TELEMETRY ================= */
+  let cachedGhSummary = null;
+  async function fetchGitHubTelemetry() {
+    try {
+      const [userRes, reposRes] = await Promise.all([
+        fetch('https://api.github.com/users/ankushshinde755'),
+        fetch('https://api.github.com/users/ankushshinde755/repos?per_page=100&sort=updated')
+      ]);
+      if (!userRes.ok || !reposRes.ok) throw new Error('Rate limit');
+      const user = await userRes.json();
+      const repos = await reposRes.json();
+      const totalStars = Array.isArray(repos)
+        ? repos.reduce((acc, r) => acc + (r.stargazers_count || 0), 0)
+        : 0;
+      cachedGhSummary = {
+        publicRepos: user.public_repos,
+        followers: user.followers,
+        totalStars,
+        topRepos: repos.slice(0, 5).map(r => `${r.name} (★${r.stargazers_count})`).join(' | ')
+      };
+      const pill = document.getElementById('gh-repo-stats');
+      if (pill) {
+        pill.innerText = `${user.public_repos} Public Repos • ★ ${totalStars} Stars`;
+      }
+    } catch (err) {
+      const pill = document.getElementById('gh-repo-stats');
+      if (pill) pill.innerText = 'GitHub: ankushshinde755';
+    }
+  }
+  fetchGitHubTelemetry();
+
   /* ================= LOCAL VISITOR COUNTER ENGINE ================= */
   let visits = parseInt(localStorage.getItem('site_visits') || '1042');
   visits += 1;
@@ -1136,9 +1518,11 @@
       btn.innerHTML = '🔊 Synth FX: ON';
       btn.style.color = 'var(--accent-blue)';
       playSynthSound('click');
+      showToast('🔊 Synth Audio FX Enabled');
     } else {
       btn.innerHTML = '🔇 Synth FX: OFF';
       btn.style.color = 'var(--text-muted)';
+      showToast('🔇 Synth Audio FX Muted');
     }
   }
 
@@ -1157,6 +1541,7 @@
     document.documentElement.style.setProperty('--orb-1-color', t.orb1);
     document.documentElement.style.setProperty('--orb-2-color', t.orb2);
     document.documentElement.style.setProperty('--orb-3-color', t.orb3);
+    showToast(`🎨 Theme switched to <strong>${t.name}</strong>`);
   }
 
   /* ================= EXTREME INTERACTIVE FLUID PARTICLE FIELD ================= */
@@ -1198,7 +1583,6 @@
     if (!particlesActive) return;
     pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
 
-    // Calculate FPS
     const now = performance.now();
     frameCount++;
     if (now - lastFrameTime >= 1000) {
@@ -1217,7 +1601,6 @@
       if (p.x < 0 || p.x > pCanvas.width) p.vx *= -1;
       if (p.y < 0 || p.y > pCanvas.height) p.vy *= -1;
 
-      // Mouse warp interaction
       const dx = mousePos.x - p.x;
       const dy = mousePos.y - p.y;
       const dist = Math.sqrt(dx * dx + dy * dy);
@@ -1233,7 +1616,6 @@
       pCtx.shadowColor = p.color;
       pCtx.fill();
 
-      // Draw connection lines
       for (let j = i + 1; j < particles.length; j++) {
         const p2 = particles[j];
         const dist2 = Math.hypot(p.x - p2.x, p.y - p2.y);
@@ -1260,18 +1642,40 @@
       btn.innerHTML = '✨ Fluid Particles: ON';
       btn.classList.add('active-green');
       requestAnimationFrame(renderParticles);
+      showToast('✨ Fluid Particle Engine Resumed');
     } else {
       btn.innerHTML = '🖤 Fluid Particles: OFF';
       btn.classList.remove('active-green');
+      showToast('🖤 Fluid Particle Engine Paused');
     }
   }
 
-  /* ================= INTERACTIVE TERMINAL ENGINE ================= */
+  /* ================= TERMINAL BOOT TYPING ANIMATION & HISTORY ================= */
+  (function runBootTyping() {
+    const bootCmd = document.getElementById('boot-cmd');
+    const bootOut = document.getElementById('boot-out');
+    const word = 'whoami';
+    let idx = 0;
+    const timer = setInterval(() => {
+      if (!bootCmd) return clearInterval(timer);
+      bootCmd.textContent += word[idx];
+      idx++;
+      if (idx >= word.length) {
+        clearInterval(timer);
+        setTimeout(() => {
+          if (bootOut) bootOut.style.display = 'block';
+        }, 180);
+      }
+    }, 85);
+  })();
+
   const termInput = document.getElementById('term-input');
   const termBody = document.getElementById('term-body');
+  const cmdHistory = [];
+  let historyIndex = -1;
 
   const commands = {
-    'help': 'Available commands: <span class="highlight">ai</span>, <span class="highlight">cli</span>, <span class="highlight">certs</span>, <span class="highlight">achievements</span>, <span class="highlight">education</span>, <span class="highlight">linkedin</span>, <span class="highlight">skills</span>, <span class="highlight">projects</span>, <span class="highlight">exp</span>, <span class="highlight">clear</span>',
+    'help': 'Available commands: <span class="highlight">neofetch</span>, <span class="highlight">github</span>, <span class="highlight">nextdns</span>, <span class="highlight">projects</span>, <span class="highlight">ai</span>, <span class="highlight">cli</span>, <span class="highlight">certs</span>, <span class="highlight">achievements</span>, <span class="highlight">education</span>, <span class="highlight">linkedin</span>, <span class="highlight">skills</span>, <span class="highlight">exp</span>, <span class="highlight">matrix</span>, <span class="highlight">clear</span>',
     'ai': 'Opening Interactive AI Knowledge Assistant...',
     'cli': 'Local Terminal CLI Command: <span class="highlight">curl -sSL https://raw.githubusercontent.com/ankushshinde755/ankushshinde755/main/cli.py | python3</span>',
     'certs': 'AWS: Cloud Practitioner, S3 Glacier, DevOps | GCP: Transformer Models, LLM, BERT | Microsoft: Cloud Computing, Azure AI | Acquia: Talent Ambassador',
@@ -1279,17 +1683,47 @@
     'education': '1. MCA (Sinhgad Institute 2017-2020) | 2. BSc ECS (Sahakar Maharshi College)',
     'linkedin': 'Opening LinkedIn: <a href="https://www.linkedin.com/in/ankush-shinde-58a67a14b/" target="_blank" style="color:#38bdf8;">linkedin.com/in/ankush-shinde-58a67a14b/</a>',
     'skills': 'Cloud: AWS, GCP, Terraform, Linux | Big Data: Snowflake, Spark, Hive, Cloudera | Tools: Python, Splunk, Sumo Logic, AI Prototyping',
-    'projects': '1. ankushshinde755 (Profile README) | 2. The-Gym | 3. Termux-APK-Manager | 4. NextDNS-Portal-Android | 5. AgilOne Campaign CLI | 6. SRE Automation Utilities',
-    'exp': '1. Cloud Application Engineer @ Acquia (May 2021–Present) | 2. Customer Service Associate @ Amazon (2020–2021)'
+    'projects': '1. NextDNS-Portal-Android (★ Featured) | 2. Termux-APK-Manager | 3. ankushshinde755 (Profile & CLI) | 4. The-Gym | 5. AgilOne Campaign CLI | 6. SRE Automation Utilities',
+    'nextdns': '🛡️ <strong>NextDNS-Portal-Android</strong>: <a href="https://github.com/ankushshinde755/NextDNS-Portal-Android" target="_blank" style="color:#39FF14;">github.com/ankushshinde755/NextDNS-Portal-Android</a> — Open-source Android portal for NextDNS management.',
+    'exp': '1. Cloud Application Engineer @ Acquia (May 2021–Present) | 2. Customer Service Associate @ Amazon (2020–2021)',
+    'neofetch': `<pre style="color:#38bdf8; font-size:11.5px; line-height:1.45; margin:4px 0;">
+   ▄▄▄▄▄▄▄▄▄▄▄▄▄      <span style="color:#39FF14;font-weight:bold;">ankush@cloud-console</span>
+  ██  <span style="color:#c084fc;">>_</span>  ██████      --------------------
+  ██████████████      <span style="color:#c084fc;">Role:</span> Cloud Application Engineer @ Acquia
+  ██▄▄▄▄▄▄▄▄▄▄██      <span style="color:#c084fc;">Stack:</span> AWS, GCP, Kubernetes, Snowflake, Terraform
+   ▀▀▀▀▀▀▀▀▀▀▀▀▀      <span style="color:#c084fc;">Featured OSS:</span> NextDNS-Portal-Android, Termux-APK-Manager
+                      <span style="color:#c084fc;">Shell:</span> Cybernetic Bash v6.5 (Liquid Glass UI)</pre>`
   };
 
   termInput.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (cmdHistory.length > 0 && historyIndex > 0) {
+        historyIndex--;
+        termInput.value = cmdHistory[historyIndex];
+      } else if (cmdHistory.length > 0 && historyIndex === -1) {
+        historyIndex = cmdHistory.length - 1;
+        termInput.value = cmdHistory[historyIndex];
+      }
+      return;
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (historyIndex !== -1 && historyIndex < cmdHistory.length - 1) {
+        historyIndex++;
+        termInput.value = cmdHistory[historyIndex];
+      } else {
+        historyIndex = -1;
+        termInput.value = '';
+      }
+      return;
+    }
+
     playSynthSound('key');
 
     if (e.key === 'Tab') {
       e.preventDefault();
       const text = termInput.value.trim().toLowerCase();
-      const keys = Object.keys(commands);
+      const keys = Object.keys(commands).concat(['github', 'matrix']);
       const match = keys.find(k => k.startsWith(text));
       if (match) termInput.value = match;
     } else if (e.key === 'Enter') {
@@ -1297,6 +1731,8 @@
       termInput.value = '';
 
       if (!inputVal) return;
+      cmdHistory.push(inputVal);
+      historyIndex = -1;
 
       const userLine = document.createElement('div');
       userLine.className = 'term-out';
@@ -1317,6 +1753,18 @@
         playSynthSound('success');
         window.open('https://www.linkedin.com/in/ankush-shinde-58a67a14b/', '_blank');
         responseLine.innerHTML = commands['linkedin'];
+      } else if (inputVal === 'matrix') {
+        playSynthSound('success');
+        currentThemeIdx = 1; // cycles into Matrix Green (index 2)
+        cycleTheme();
+        responseLine.innerHTML = '<span style="color:#39FF14;">Wake up, Neo... Matrix Green Liquid Theme activated.</span>';
+      } else if (inputVal === 'github') {
+        playSynthSound('success');
+        if (cachedGhSummary) {
+          responseLine.innerHTML = `🐙 <strong>Live GitHub Telemetry:</strong> ${cachedGhSummary.publicRepos} Public Repos | ★ ${cachedGhSummary.totalStars} Total Stars | Followers: ${cachedGhSummary.followers}<br/>Recent: <span class="highlight">${cachedGhSummary.topRepos}</span>`;
+        } else {
+          responseLine.innerHTML = '🐙 GitHub Profile: <a href="https://github.com/ankushshinde755" target="_blank" style="color:#38bdf8;">github.com/ankushshinde755</a>';
+        }
       } else if (commands[inputVal]) {
         playSynthSound('success');
         responseLine.innerHTML = commands[inputVal];
@@ -1370,24 +1818,30 @@
     const q = document.getElementById('ai-query-input').value.trim().toLowerCase();
     const box = document.getElementById('ai-response-box');
 
-    if (q.includes('acquia') || q.includes('role') || q.includes('work')) {
+    if (q.includes('nextdns') || q.includes('android') || q.includes('dns')) {
+      box.innerHTML = '🤖 <strong>AI Assistant:</strong> <strong>NextDNS-Portal-Android</strong> is Ankush\'s latest open-source Android project providing a streamlined mobile portal to view, configure, and manage NextDNS privacy and filtering profiles.';
+    } else if (q.includes('acquia') || q.includes('role') || q.includes('work')) {
       box.innerHTML = '🤖 <strong>AI Assistant:</strong> Ankush serves as a Cloud Application Engineer at Acquia (May 2021 – Present), maintaining high-availability enterprise cloud platforms, big data pipelines, and infrastructure automation.';
     } else if (q.includes('aws') || q.includes('cert') || q.includes('credentials')) {
       box.innerHTML = '🤖 <strong>AI Assistant:</strong> Ankush holds multiple AWS certifications including Cloud Practitioner Essentials, Amazon S3 Glacier, DevOps on AWS, and AWS CLI Basics.';
     } else if (q.includes('mca') || q.includes('edu') || q.includes('degree')) {
       box.innerHTML = '🤖 <strong>AI Assistant:</strong> Ankush completed his Master of Computer Applications (MCA) at Sinhgad Institute (2017–2020) and BSc (ECS) at Sahakar Maharshi College.';
     } else if (q.includes('cli') || q.includes('tool')) {
-      box.innerHTML = '🤖 <strong>AI Assistant:</strong> Ankush engineered custom CLI utilities for AgilOne CDP operations, including workflow inspection, runbook automation, and Oozie job termination.';
+      box.innerHTML = '🤖 <strong>AI Assistant:</strong> Ankush engineered custom CLI utilities for AgilOne CDP operations, Termux APK management, and his curl-runnable Python terminal portfolio.';
     } else {
-      box.innerHTML = `🤖 <strong>AI Assistant:</strong> Ankush Shinde is a Cloud Application Engineer at Acquia with expertise in AWS, GCP, Snowflake, Terraform, Linux, and AI Prototyping. Try asking about 'Acquia', 'AWS', or 'Education'.`;
+      box.innerHTML = `🤖 <strong>AI Assistant:</strong> Ankush Shinde is a Cloud Application Engineer at Acquia with expertise in AWS, GCP, Snowflake, Terraform, Linux, and open-source Android utilities. Try asking about 'NextDNS', 'Acquia', 'AWS', or 'Education'.`;
     }
   }
 
   /* ================= PROJECT INSPECTION MODAL ================= */
   const inspectData = {
+    'nextdns': {
+      title: '🛡️ NextDNS-Portal-Android — Project Architecture',
+      content: '• Domain: DNS Management & Mobile Privacy Utility.<br/>• Platform: Android (Open-Source).<br/>• Functionality: Streamlined mobile portal for accessing, monitoring, and managing NextDNS configurations and analytics on Android.<br/>• Repository: <a href="https://github.com/ankushshinde755/NextDNS-Portal-Android" target="_blank" style="color:#38bdf8;">github.com/ankushshinde755/NextDNS-Portal-Android</a>'
+    },
     'profile': {
       title: '📦 ankushshinde755 — Profile Architecture',
-      content: '• Glassmorphism Design: Translucent dark panels with SVG gradients.<br/>• Automation Pipeline: GitHub Actions snake contribution workflow.<br/>• Telemetry: Real-time latency checks & dynamic badges.'
+      content: '• Glassmorphism Design: Translucent dark panels with spotlight cursor tracking & 3D tilt.<br/>• Automation Pipeline: GitHub Actions snake contribution workflow & curl-runnable Python CLI.<br/>• Telemetry: Real-time GitHub API sync, latency HUD & dynamic badges.'
     },
     'gym': {
       title: '🏋️ The-Gym — Project Architecture',
@@ -1396,10 +1850,6 @@
     'apkmanager': {
       title: '📱 Termux-APK-Manager — Project Architecture',
       content: '• Domain: Mobile Automation & Android Package Operations.<br/>• Platform: Termux Linux Environment for Android.<br/>• Functionality: Extract, inspect, install, and manage installed system & user APK packages.'
-    },
-    'nextdns': {
-      title: '🛡️ NextDNS-Portal-Android — Project Architecture',
-      content: '• Domain: DNS Management & Mobile Privacy Utility.<br/>• Platform: Android (Open-Source).<br/>• Functionality: Quick mobile portal for managing NextDNS settings and configurations.'
     },
     'agilone': {
       title: '⚡ AgilOne CDP Campaign Tool v3.1',
@@ -1425,17 +1875,82 @@
     document.getElementById('inspect-modal').classList.remove('active');
   }
 
-  /* 3D Card Tilt Effect */
+  /* ================= COMMAND PALETTE (Ctrl+K / Cmd+K) ================= */
+  const paletteActions = [
+    { label: '🛡️ Open NextDNS-Portal-Android (GitHub)', tag: 'Featured Repo', run: () => window.open('https://github.com/ankushshinde755/NextDNS-Portal-Android', '_blank') },
+    { label: '📱 Open Termux-APK-Manager (GitHub)', tag: 'Repo', run: () => window.open('https://github.com/ankushshinde755/Termux-APK-Manager', '_blank') },
+    { label: '📦 Jump to Featured Projects & Repositories', tag: 'Section', run: () => document.getElementById('sec-projects').scrollIntoView({ behavior: 'smooth' }) },
+    { label: '💻 Focus Interactive Bash Terminal', tag: 'Console', run: () => { document.getElementById('sec-terminal').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => termInput.focus(), 350); } },
+    { label: '🌐 Jump to Cloud Topology Canvas', tag: 'Section', run: () => document.getElementById('sec-topology').scrollIntoView({ behavior: 'smooth' }) },
+    { label: '💼 Jump to Career Experience', tag: 'Section', run: () => document.getElementById('sec-experience').scrollIntoView({ behavior: 'smooth' }) },
+    { label: '🛠️ Jump to Technical Arsenal', tag: 'Section', run: () => document.getElementById('sec-skills').scrollIntoView({ behavior: 'smooth' }) },
+    { label: '📜 Jump to Certifications & Credentials', tag: 'Section', run: () => document.getElementById('sec-certs').scrollIntoView({ behavior: 'smooth' }) },
+    { label: '🤖 Launch AI Knowledge Assistant', tag: 'AI', run: () => openAiModal() },
+    { label: '🎨 Cycle Liquid Theme', tag: 'Action', run: () => cycleTheme() },
+    { label: '🔊 Toggle Synth FX Audio', tag: 'Action', run: () => toggleSound() },
+    { label: '📋 Copy curl Python CLI Command', tag: 'Clipboard', run: () => copyCliCommand() },
+    { label: '🔗 Connect on LinkedIn', tag: 'External', run: () => window.open('https://www.linkedin.com/in/ankush-shinde-58a67a14b/', '_blank') }
+  ];
+
+  const cmdkModal = document.getElementById('cmdk-modal');
+  const cmdkInput = document.getElementById('cmdk-input');
+  const cmdkList = document.getElementById('cmdk-list');
+
+  function renderCmdPalette(filter = '') {
+    cmdkList.innerHTML = '';
+    const q = filter.trim().toLowerCase();
+    const items = paletteActions.filter(a => a.label.toLowerCase().includes(q) || a.tag.toLowerCase().includes(q));
+    items.forEach((item, idx) => {
+      const row = document.createElement('div');
+      row.className = 'cmdk-item' + (idx === 0 ? ' selected' : '');
+      row.innerHTML = `<span>${item.label}</span><span class="cmdk-tag">${item.tag}</span>`;
+      row.onclick = () => {
+        closeCmdPalette();
+        playSynthSound('success');
+        item.run();
+      };
+      cmdkList.appendChild(row);
+    });
+  }
+
+  function openCmdPalette() {
+    playSynthSound('click');
+    cmdkModal.classList.add('active');
+    cmdkInput.value = '';
+    renderCmdPalette('');
+    setTimeout(() => cmdkInput.focus(), 50);
+  }
+
+  function closeCmdPalette() {
+    cmdkModal.classList.remove('active');
+  }
+
+  cmdkInput.addEventListener('input', (e) => renderCmdPalette(e.target.value));
+  cmdkInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      const q = cmdkInput.value.trim().toLowerCase();
+      const first = paletteActions.find(a => a.label.toLowerCase().includes(q) || a.tag.toLowerCase().includes(q));
+      if (first) {
+        closeCmdPalette();
+        playSynthSound('success');
+        first.run();
+      }
+    }
+  });
+
+  /* ================= 3D CARD TILT + MOUSE SPOTLIGHT GLOW ================= */
   document.querySelectorAll('.glass-panel').forEach(card => {
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
+      card.style.setProperty('--mouse-x', `${x}px`);
+      card.style.setProperty('--mouse-y', `${y}px`);
+
       const centerX = rect.width / 2;
       const centerY = rect.height / 2;
-
-      const rotateX = ((y - centerY) / centerY) * -3;
-      const rotateY = ((x - centerX) / centerX) * 3;
+      const rotateX = ((y - centerY) / centerY) * -2.4;
+      const rotateY = ((x - centerX) / centerX) * 2.4;
 
       card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`;
     });
@@ -1445,14 +1960,22 @@
     });
   });
 
-  /* Keyboard Hotkeys */
+  /* ================= GLOBAL KEYBOARD HOTKEYS ================= */
   window.addEventListener('keydown', (e) => {
-    if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
-    if (e.key === 'm' || e.key === 'M') toggleSound();
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
+      e.preventDefault();
+      if (cmdkModal.classList.contains('active')) closeCmdPalette();
+      else openCmdPalette();
+      return;
+    }
     if (e.key === 'Escape') {
       closeInspectModal();
       closeAiModal();
+      closeCmdPalette();
+      return;
     }
+    if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+    if (e.key === 'm' || e.key === 'M') toggleSound();
   });
 </script>
 
