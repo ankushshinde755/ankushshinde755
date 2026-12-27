@@ -20,7 +20,7 @@
       --glass-specular: inset 0 1px 1px 0 rgba(255, 255, 255, 0.15);
       --accent-blue: #38bdf8;
       --accent-purple: #c084fc;
-      --accent-green: #39FF14;
+      --accent-green: #c084fc;
       --accent-amber: #fbbf24;
       --accent-red: #f87171;
       --accent-linkedin: #0077b5;
@@ -387,7 +387,7 @@
       font-size: 38px;
       font-weight: 800;
       letter-spacing: -0.5px;
-      background: linear-gradient(135deg, #ffffff 0%, #38bdf8 45%, #c084fc 80%, #39FF14 100%);
+      background: linear-gradient(135deg, #ffffff 0%, #38bdf8 45%, #c084fc 80%, #c084fc 100%);
       background-size: 300% 300%;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -944,7 +944,7 @@
           </div>
           <div class="shield-row">
             <img src="https://img.shields.io/github/stars/ankushshinde755/NextDNS-Portal-Android?style=flat-square&color=38bdf8&labelColor=0f172a" alt="GitHub stars" loading="lazy" />
-            <img src="https://img.shields.io/github/last-commit/ankushshinde755/NextDNS-Portal-Android?style=flat-square&color=39FF14&labelColor=0f172a" alt="Last commit" loading="lazy" />
+            <img src="https://img.shields.io/github/last-commit/ankushshinde755/NextDNS-Portal-Android?style=flat-square&color=c084fc&labelColor=0f172a" alt="Last commit" loading="lazy" />
           </div>
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -1530,7 +1530,7 @@
   const themes = [
     { name: 'Cyan Neon', orb1: '#0284c7', orb2: '#7c3aed', orb3: '#059669', brand: '#38bdf8' },
     { name: 'Purple Vapor', orb1: '#7c3aed', orb2: '#db2777', orb3: '#0284c7', brand: '#c084fc' },
-    { name: 'Matrix Green', orb1: '#059669', orb2: '#16a34a', orb3: '#0284c7', brand: '#39FF14' }
+    { name: 'Matrix Green', orb1: '#059669', orb2: '#16a34a', orb3: '#0284c7', brand: '#c084fc' }
   ];
   let currentThemeIdx = 0;
 
@@ -1684,10 +1684,10 @@
     'linkedin': 'Opening LinkedIn: <a href="https://www.linkedin.com/in/ankush-shinde-58a67a14b/" target="_blank" style="color:#38bdf8;">linkedin.com/in/ankush-shinde-58a67a14b/</a>',
     'skills': 'Cloud: AWS, GCP, Terraform, Linux | Big Data: Snowflake, Spark, Hive, Cloudera | Tools: Python, Splunk, Sumo Logic, AI Prototyping',
     'projects': '1. NextDNS-Portal-Android (★ Featured) | 2. Termux-APK-Manager | 3. ankushshinde755 (Profile & CLI) | 4. The-Gym | 5. AgilOne Campaign CLI | 6. SRE Automation Utilities',
-    'nextdns': '🛡️ <strong>NextDNS-Portal-Android</strong>: <a href="https://github.com/ankushshinde755/NextDNS-Portal-Android" target="_blank" style="color:#39FF14;">github.com/ankushshinde755/NextDNS-Portal-Android</a> — Open-source Android portal for NextDNS management.',
+    'nextdns': '🛡️ <strong>NextDNS-Portal-Android</strong>: <a href="https://github.com/ankushshinde755/NextDNS-Portal-Android" target="_blank" style="color:#c084fc;">github.com/ankushshinde755/NextDNS-Portal-Android</a> — Open-source Android portal for NextDNS management.',
     'exp': '1. Cloud Application Engineer @ Acquia (May 2021–Present) | 2. Customer Service Associate @ Amazon (2020–2021)',
     'neofetch': `<pre style="color:#38bdf8; font-size:11.5px; line-height:1.45; margin:4px 0;">
-   ▄▄▄▄▄▄▄▄▄▄▄▄▄      <span style="color:#39FF14;font-weight:bold;">ankush@cloud-console</span>
+   ▄▄▄▄▄▄▄▄▄▄▄▄▄      <span style="color:#c084fc;font-weight:bold;">ankush@cloud-console</span>
   ██  <span style="color:#c084fc;">>_</span>  ██████      --------------------
   ██████████████      <span style="color:#c084fc;">Role:</span> Cloud Application Engineer @ Acquia
   ██▄▄▄▄▄▄▄▄▄▄██      <span style="color:#c084fc;">Stack:</span> AWS, GCP, Kubernetes, Snowflake, Terraform
@@ -1757,7 +1757,7 @@
         playSynthSound('success');
         currentThemeIdx = 1; // cycles into Matrix Green (index 2)
         cycleTheme();
-        responseLine.innerHTML = '<span style="color:#39FF14;">Wake up, Neo... Matrix Green Liquid Theme activated.</span>';
+        responseLine.innerHTML = '<span style="color:#c084fc;">Wake up, Neo... Matrix Green Liquid Theme activated.</span>';
       } else if (inputVal === 'github') {
         playSynthSound('success');
         if (cachedGhSummary) {
