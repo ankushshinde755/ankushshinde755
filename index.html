@@ -928,6 +928,30 @@
     </div>
     
     <div class="grid-2">
+      <!-- Featured New Repo: BassEQ -->
+      <div class="repo-card featured-new">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <h3 style="font-size: 15.5px; color: var(--accent-green);"><i class="fa-solid fa-sliders"></i> BassEQ</h3>
+            <span class="new-release-pill">★ Featured Release</span>
+          </div>
+          <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 6px;">Open-source audio equalizer utility focused on low-end bass tuning and sound shaping.</p>
+          <div class="mini-stack-row">
+            <span class="mini-tag">Audio / EQ</span>
+            <span class="mini-tag">Bass Tuning</span>
+            <span class="mini-tag">Open Source</span>
+          </div>
+          <div class="shield-row">
+            <img src="https://img.shields.io/github/stars/ankushshinde755/BassEQ?style=flat-square&color=38bdf8&labelColor=0f172a" alt="GitHub stars" loading="lazy" />
+            <img src="https://img.shields.io/github/last-commit/ankushshinde755/BassEQ?style=flat-square&color=7c3aed&labelColor=0f172a" alt="Last commit" loading="lazy" />
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a href="https://github.com/ankushshinde755/BassEQ" target="_blank" class="glass-btn" style="border-color: rgba(57, 255, 20, 0.5); background: rgba(57, 255, 20, 0.14);" onclick="playSynthSound('success')">View Repository →</a>
+          <button class="glass-btn" style="background: rgba(192, 132, 252, 0.15); border-color: rgba(192, 132, 252, 0.4);" onclick="openInspectModal('basseq')">🔍 Tech Specs</button>
+        </div>
+      </div>
+
       <!-- Featured New Repo: Router-Gateway -->
       <div class="repo-card featured-new">
         <div>
@@ -1700,7 +1724,7 @@
   let historyIndex = -1;
 
   const commands = {
-    'help': 'Available commands: <span class="highlight">neofetch</span>, <span class="highlight">github</span>, <span class="highlight">router</span>, <span class="highlight">nextdns</span>, <span class="highlight">projects</span>, <span class="highlight">ai</span>, <span class="highlight">cli</span>, <span class="highlight">certs</span>, <span class="highlight">achievements</span>, <span class="highlight">education</span>, <span class="highlight">linkedin</span>, <span class="highlight">skills</span>, <span class="highlight">exp</span>, <span class="highlight">matrix</span>, <span class="highlight">clear</span>',
+    'help': 'Available commands: <span class="highlight">neofetch</span>, <span class="highlight">github</span>, <span class="highlight">basseq</span>, <span class="highlight">router</span>, <span class="highlight">nextdns</span>, <span class="highlight">projects</span>, <span class="highlight">ai</span>, <span class="highlight">cli</span>, <span class="highlight">certs</span>, <span class="highlight">achievements</span>, <span class="highlight">education</span>, <span class="highlight">linkedin</span>, <span class="highlight">skills</span>, <span class="highlight">exp</span>, <span class="highlight">matrix</span>, <span class="highlight">clear</span>',
     'ai': 'Opening Interactive AI Knowledge Assistant...',
     'cli': 'Local Terminal CLI Command: <span class="highlight">curl -sSL https://raw.githubusercontent.com/ankushshinde755/ankushshinde755/main/cli.py | python3</span>',
     'certs': 'AWS: Cloud Practitioner, S3 Glacier, DevOps | GCP: Transformer Models, LLM, BERT | Microsoft: Cloud Computing, Azure AI | Acquia: Talent Ambassador',
@@ -1708,7 +1732,8 @@
     'education': '1. MCA (Sinhgad Institute 2017-2020) | 2. BSc ECS (Sahakar Maharshi College)',
     'linkedin': 'Opening LinkedIn: <a href="https://www.linkedin.com/in/ankush-shinde-58a67a14b/" target="_blank" style="color:#38bdf8;">linkedin.com/in/ankush-shinde-58a67a14b/</a>',
     'skills': 'Cloud: AWS, GCP, Terraform, Linux | Big Data: Snowflake, Spark, Hive, Cloudera | Tools: Python, Splunk, Sumo Logic, AI Prototyping',
-    'projects': '1. Router-Gateway (★ Featured) | 2. NextDNS-Portal-Android (★ Featured) | 3. Termux-APK-Manager | 4. ankushshinde755 (Profile & CLI) | 5. The-Gym | 6. AgilOne Campaign CLI | 7. SRE Automation Utilities',
+    'projects': '1. BassEQ (★ Featured) | 2. Router-Gateway (★ Featured) | 3. NextDNS-Portal-Android (★ Featured) | 4. Termux-APK-Manager | 5. ankushshinde755 (Profile & CLI) | 6. The-Gym | 7. AgilOne Campaign CLI | 8. SRE Automation Utilities',
+    'basseq': '🎚️ <strong>BassEQ</strong>: <a href="https://github.com/ankushshinde755/BassEQ" target="_blank" style="color:#39FF14;">github.com/ankushshinde755/BassEQ</a> — Open-source audio bass EQ utility.',
     'router': '🌐 <strong>Router-Gateway</strong>: <a href="https://github.com/ankushshinde755/Router-Gateway" target="_blank" style="color:#39FF14;">github.com/ankushshinde755/Router-Gateway</a> — Open-source router gateway utility.',
     'nextdns': '🛡️ <strong>NextDNS-Portal-Android</strong>: <a href="https://github.com/ankushshinde755/NextDNS-Portal-Android" target="_blank" style="color:#39FF14;">github.com/ankushshinde755/NextDNS-Portal-Android</a> — Open-source Android portal for NextDNS management.',
     'exp': '1. Cloud Application Engineer @ Acquia (May 2021–Present) | 2. Customer Service Associate @ Amazon (2020–2021)',
@@ -1861,6 +1886,10 @@
 
   /* ================= PROJECT INSPECTION MODAL ================= */
   const inspectData = {
+    'basseq': {
+      title: '🎚️ BassEQ — Project Architecture',
+      content: '• Domain: Audio Equalization & Low-End Tuning.<br/>• Platform: Open-Source Utility.<br/>• Functionality: Bass EQ controls and sound shaping.<br/>• Repository: <a href="https://github.com/ankushshinde755/BassEQ" target="_blank" style="color:#38bdf8;">github.com/ankushshinde755/BassEQ</a>'
+    },
     'routergateway': {
       title: '🌐 Router-Gateway — Project Architecture',
       content: '• Domain: Network Routing & Gateway Management.<br/>• Platform: Open-Source Utility.<br/>• Functionality: Router gateway tooling and traffic inspection.<br/>• Repository: <a href="https://github.com/ankushshinde755/Router-Gateway" target="_blank" style="color:#38bdf8;">github.com/ankushshinde755/Router-Gateway</a>'
@@ -1907,6 +1936,7 @@
 
   /* ================= COMMAND PALETTE (Ctrl+K / Cmd+K) ================= */
   const paletteActions = [
+    { label: '🎚️ Open BassEQ (GitHub)', tag: 'Featured Repo', run: () => window.open('https://github.com/ankushshinde755/BassEQ', '_blank') },
     { label: '🌐 Open Router-Gateway (GitHub)', tag: 'Featured Repo', run: () => window.open('https://github.com/ankushshinde755/Router-Gateway', '_blank') },
     { label: '🛡️ Open NextDNS-Portal-Android (GitHub)', tag: 'Featured Repo', run: () => window.open('https://github.com/ankushshinde755/NextDNS-Portal-Android', '_blank') },
     { label: '📱 Open Termux-APK-Manager (GitHub)', tag: 'Repo', run: () => window.open('https://github.com/ankushshinde755/Termux-APK-Manager', '_blank') },
