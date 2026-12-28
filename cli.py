@@ -21,34 +21,37 @@ def typewriter(text, delay=0.008):
     print()
 
 def main():
-    print(f"\n{CYAN}{BOLD}┌─────────────────────────────────────────────────────────────┐{RESET}")
-    print(f"{CYAN}{BOLD}│  ANKUSH SHINDE • Cloud Application Engineer @ Acquia        │{RESET}")
-    print(f"{CYAN}{BOLD}└─────────────────────────────────────────────────────────────┘{RESET}\n")
+    print(f"\n{CYAN}{BOLD}┌───────────────────────────────────────────────────────────────────┐{RESET}")
+    print(f"{CYAN}{BOLD}│  >_ ANKUSH SHINDE • Cloud Application Engineer @ Acquia           │{RESET}")
+    print(f"{CYAN}{BOLD}└───────────────────────────────────────────────────────────────────┘{RESET}\n")
 
     typewriter(f"{PURPLE}{BOLD}=== OPERATIONAL PROFILE ==={RESET}")
-    typewriter(f"{CYAN}• Role:{RESET}  Cloud Application Engineer at {PURPLE}Acquia{RESET}")
-    typewriter(f"{CYAN}• Focus:{RESET} DevOps, SRE, Big Data, Cloud Infrastructure & Automation")
-    typewriter(f"{CYAN}• Stack:{RESET} AWS, GCP, Docker, Kubernetes, Snowflake, Terraform, Python, Bash\n")
+    typewriter(f"  {CYAN}• Role:{RESET}  Cloud Application Engineer at {PURPLE}Acquia{RESET}")
+    typewriter(f"  {CYAN}• Focus:{RESET} DevOps, SRE, Big Data Observability & Cloud Automation")
+    typewriter(f"  {CYAN}• Stack:{RESET} AWS, GCP, Kubernetes, Snowflake, Terraform, Python, Bash\n")
 
-    typewriter(f"{PURPLE}{BOLD}=== FEATURED OPEN-SOURCE REPOSITORIES ==={RESET}")
-    print(f"  {GREEN}★ [NEW]{RESET} {BOLD}NextDNS-Portal-Android{RESET}")
-    print(f"    {MUTED}Open-source Android portal for NextDNS privacy & DNS configurations{RESET}")
+    typewriter(f"{PURPLE}{BOLD}=== FEATURED OPEN-SOURCE PROJECTS ==={RESET}")
+    print(f"  {GREEN}★ BassEQ{RESET} {AMBER}[Featured Release]{RESET}
+    {MUTED}Open-source audio equalizer utility for low-end bass tuning{RESET}
+    {CYAN}→ https://github.com/ankushshinde755/BassEQ{RESET}\n
+  {GREEN}★ NextDNS-Portal-Android{RESET} {AMBER}[Featured Release]{RESET}")
+    print(f"    {MUTED}Open-source Android portal for managing NextDNS privacy & DNS configs{RESET}")
     print(f"    {CYAN}→ https://github.com/ankushshinde755/NextDNS-Portal-Android{RESET}\n")
 
-    print(f"  • {BOLD}Termux-APK-Manager{RESET}")
-    print(f"    {MUTED}Manage, backup & inspect Android APKs inside Termux{RESET}")
+    print(f"  {CYAN}• Termux-APK-Manager{RESET}")
+    print(f"    {MUTED}Manage, backup & inspect Android APKs inside Termux Linux{RESET}")
     print(f"    {CYAN}→ https://github.com/ankushshinde755/Termux-APK-Manager{RESET}\n")
 
-    print(f"  • {BOLD}The-Gym{RESET}")
-    print(f"    {MUTED}Modern fitness & workout tracking web platform{RESET}")
+    print(f"  {CYAN}• The-Gym{RESET}")
+    print(f"    {MUTED}Responsive fitness & workout tracking web platform{RESET}")
     print(f"    {CYAN}→ https://github.com/ankushshinde755/The-Gym{RESET}\n")
 
-    typewriter(f"{PURPLE}{BOLD}=== CONNECT & LINKS ==={RESET}")
+    typewriter(f"{PURPLE}{BOLD}=== CONNECT & LIVE CONSOLE ==={RESET}")
     print(f"  • {CYAN}Web Console:{RESET} https://ankushshinde755.github.io/ankushshinde755/")
-    print(f"  • {CYAN}LinkedIn:{RESET}    https://www.linkedin.com/in/ankush-shinde-58a67a14b/")
-    print(f"  • {CYAN}GitHub:{RESET}      https://github.com/ankushshinde755\n")
+    print(f"  • {CYAN}GitHub:{RESET}      https://github.com/ankushshinde755")
+    print(f"  • {CYAN}LinkedIn:{RESET}    https://www.linkedin.com/in/ankush-shinde-58a67a14b/\n")
 
-    print(f"{GREEN}{BOLD}✓ Systems Online.{RESET}\n")
+    print(f"{GREEN}{BOLD}✓ Systems Online • Cybernetic Console v6.5{RESET}\n")
 
 if __name__ == "__main__":
     main()
